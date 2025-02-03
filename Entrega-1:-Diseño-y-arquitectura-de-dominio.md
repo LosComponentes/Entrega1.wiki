@@ -44,6 +44,12 @@ Sub-Dominios:
      2. Consulta de Datos por Modalidad: Como desarrollador de IA, quiero filtrar imágenes médicas según modalidad (Rayos X, Tomografía, etc.), para entrenar modelos específicos.
 
 
+## Relación con la estructura organizacional
+* **CSO (Chief Scientific Officer)** gestiona Procesamiento de Imágenes Médicas.
+* **CDO (Chief Data Officer)** supervisa Ingestión, Limpieza y Business Intelligence.
+* **CTO (Chief Technology Officer)** maneja TI, Seguridad y Software Engineering.
+* **CRO (Chief Revenue Officer)** está a cargo de Ventas y Expansión Regional.
+
 # Documentación del lenguaje ubicuo: Event storming, Big Picture
 
 ## As-Is
