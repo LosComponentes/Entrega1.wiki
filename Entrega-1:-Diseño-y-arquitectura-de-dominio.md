@@ -2,15 +2,20 @@
 
 ## Dominios y Sub-dominios
 
-### 1.	Dominio principal: Procesamiento de imágenes médicas
-Vision Statement:
+### 1.	Dominio principal: Adquisición, procesamiento y presentación de información médica para diagnóstico asistido por IA.
+(AdquisicionTransformacionImagenes)
 
-Sub-Dominios:
-- SD1 (Núcleo): Descripción.
-- SD2 (...): Descripción.
-- Rayos X (): 
-- Resonancias ():
-- Histopatología ():
+**Vision Statement:** Facilitar el diagnóstico y tratamiento de enfermedades mediante la adquisición, estandarización y análisis de datos médicos, mejorando la eficiencia y precisión en la toma de decisiones clínicas.
+
+- Este dominio engloba la recopilación de datos médicos, su procesamiento mediante técnicas de IA y la entrega de resultados estructurados para su interpretación por profesionales de la salud.
+
+### 2. Sub-Dominios:
+A continuación, se presentan los subdominios categorizados en Núcleo (Core), Soporte (Supporting) y Genérico (Generic) con su descripción:
+
+| Subdominio | Tipo | Descripción |
+| ---- | ----- | ----- |
+| Procesamiento de Imágenes Médicas | Núcleo | Desarrollo de algoritmos de IA para el análisis de imágenes médicas (Rayos X, Resonancias, Biopsias, etc.), optimizando la detección temprana de enfermedades. |
+
 
 ### 2.	Dominio: Entrenamiento de modelos y extracción de Features
 Vision Statement:
