@@ -106,8 +106,6 @@ Cuarta parte:
 | Partners                                                                | Actor             | Organizaciones o instituciones que colaboran en el procesamiento y almacenamiento de datos médicos. | ![image](https://github.com/user-attachments/assets/f4f96965-20db-4b33-b0a9-f7ed93608806) |
 | Historial Clínico                                                       | Modelo de lectura | Conjunto de datos estructurados que contienen la información médica de un paciente, incluyendo diagnósticos, imágenes y tratamientos previos. | ![image](https://github.com/user-attachments/assets/a9087371-6be2-4e3c-b573-199557f2b3d5) |
 
-# Documentación de contextos acotados
-
 ## To-Be
 
 Flujo completo
