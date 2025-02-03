@@ -123,7 +123,14 @@ Tercera parte:
 ![Event Storming TO-BE (3)](https://github.com/user-attachments/assets/4759f0db-72e8-4522-b1cb-7a5e7cbef006)
 
 ### Diferencias con el flujo As-Is:
-
+Para el flujo To-Be se buscó hacer cambios orientados a garantizar mayor seguridad, trazabilidad y eficiencia en el procesamiento de los datos médicos, en comparación con el flujo ya establecido.
+Estos cambios son: 
+1. En la creación del ambiente virtual en la nube se añade la necesidad de que la base de datos se cree en el país de origen de los datos (Una nueva regla de negocio). 
+2. En la creación del token único para pacientes, este se generaría ahora antes de subir los datos y limpiarlos para asi garantizar que el token sea vincule a un paciente con sus respectivos diagnosticos antes de eliminar los datos. Además, se destaca que el token debe ser generado sin intervención humana.
+3. La subida de los datos a la nube se realiza después de anonimizar los datos, así se garantiza que el ambiente de TSA no tenga ningún archivo que no esté limpio o que no se elimine algun archivo crudo.
+4. Para la eliminación de archivos crudos se busca que sea completamente sin intervención humana.
+5. En las validaciones y revisiones de los archivos anonimizados se introduce un proceso de revisión automatizada mediante scripts, por lo cual validación de la ausencia información sensible es automática y no es necesario un científico de datos.
+6. En cuantos a los pipelines, se busca que su ejecución sea automatizada y que no sea ad-hoc sino reactiva, es decir que independiente del partner y de como transmite la información, los pipelines se ejecutan reactivamente. 
 
 # Documentación de contextos acotados
 
