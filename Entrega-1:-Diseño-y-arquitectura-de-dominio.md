@@ -37,6 +37,17 @@ Sub-Dominios:
 
 ## As-Is
 
+![Event Storming](https://github.com/user-attachments/assets/40ddf812-82a5-45e5-a1f2-9fd33f812d8b)
+
+![Event Storming (1)](https://github.com/user-attachments/assets/5568be76-6e7e-4322-802a-9c3bee2f56c7)
+
+![Event Storming (2)](https://github.com/user-attachments/assets/dcc12e52-42ba-4571-b88f-df05546e854a)
+
+![Event Storming (3)](https://github.com/user-attachments/assets/e2da8356-5de7-4a4a-a28f-b920db9001d6)
+
+![Event Storming (4)](https://github.com/user-attachments/assets/246b4793-fca0-4651-8385-4ce230b2367a)
+
+
 ## To-Be
 
 ![Event Storming TO-BE](https://github.com/user-attachments/assets/d6464ecc-187f-4212-8fb5-693cb3c422ec)
