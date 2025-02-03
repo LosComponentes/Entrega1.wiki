@@ -48,26 +48,19 @@ Sub-Dominios:
 ![Event Storming (4)](https://github.com/user-attachments/assets/246b4793-fca0-4651-8385-4ce230b2367a)
 
 ### Tabla de conceptos
-| Nombre                                                                                | Tipo              | Descripción | Imagen                               |
-| ------------------------------------------------------------------------------------- | ----------------- | ----------- | ------------------------------------ |
-| Equipo STA                                                                            | Actor             |             |  |
-| Crear ambiente nube virtual privado                                                   | Comando           |             |  |
-| Proveedoes ambiente virtual                                                           | Sistema externo   |             | ![image](https://github.com/user-attachments/assets/5d548199-4943-43df-b6f6-ed8ec2062024) |
-| Ambiente virtual creado                                                               | Evento de dominio |             | 
-![image](https://github.com/user-attachments/assets/a759cec1-dd70-4114-b36d-c550abca595d) |
-| Subir datos a la nube                                                                 | Comando           |             | 
-![image](https://github.com/user-attachments/assets/f3907a36-0fdd-4692-8b00-0cfc1e38f74f) |
-| Datos subidos                                                                         | Evento de dominio |             | 
-![image](https://github.com/user-attachments/assets/e2260071-c2f4-4210-9619-564c3185bb5f) |
-| Google Drive, Dropbox, o del data center privado del centro de salud y/o laboratorios | Sistema externo   |             | 
-![image](https://github.com/user-attachments/assets/8ffd3bd6-19c7-4155-8704-a19722b9be60) |
-| Imagenes médicas                                                                      | Modelo de lectura |             | 
-![image](https://github.com/user-attachments/assets/8c91352b-5cf3-439d-b316-7f3276038e9c) |
-| Anonimizar los datos                                                                  | Comando           |             | 
-![image](https://github.com/user-attachments/assets/ca46c9cf-8dd6-479b-bd5c-20401c53c087) |
-| Ausencia de infromación sensible                                                      | Regla de negocio  |             | 
-![image](https://github.com/user-attachments/assets/dc4f935c-f46d-4a5c-83f2-2003fcfdb65e) |
-| Scripts                                                                               | Sistema externo   |             |  |
+| Nombre                                                                  | Tipo              | Descripción | Imagen                               |
+| ----------------------------------------------------------------------- | ----------------- | ----------- | ------------------------------------ |
+| Equipo STA                                                              | Actor             |             |  |
+| Crear ambiente nube virtual privado                                     | Comando           |             |  |
+| Proveedoes ambiente virtual                                             | Sistema externo   |             | ![image](https://github.com/user-attachments/assets/5d548199-4943-43df-b6f6-ed8ec2062024) |
+| Ambiente virtual creado                                                 | Evento de dominio |             | ![image](https://github.com/user-attachments/assets/a759cec1-dd70-4114-b36d-c550abca595d) |
+| Subir datos a la nube                                                                 | Comando           |             | ![image](https://github.com/user-attachments/assets/f3907a36-0fdd-4692-8b00-0cfc1e38f74f) |
+| Datos subidos                                                                         | Evento de dominio |             | ![image](https://github.com/user-attachments/assets/e2260071-c2f4-4210-9619-564c3185bb5f) |
+| Google Drive, Dropbox, o del data center privado del centro de salud y/o laboratorios | Sistema externo   |             | ![image](https://github.com/user-attachments/assets/8ffd3bd6-19c7-4155-8704-a19722b9be60) |
+| Imagenes médicas                                                                      | Modelo de lectura |             | ![image](https://github.com/user-attachments/assets/8c91352b-5cf3-439d-b316-7f3276038e9c) |
+| Anonimizar los datos                                                                  | Comando           |             | ![image](https://github.com/user-attachments/assets/ca46c9cf-8dd6-479b-bd5c-20401c53c087) |
+| Ausencia de infromación sensible                                                      | Regla de negocio  |             | ![image](https://github.com/user-attachments/assets/dc4f935c-f46d-4a5c-83f2-2003fcfdb65e) |
+| Scripts                                                                               | Sistema externo   |             | ![image](https://github.com/user-attachments/assets/0942a9a0-5910-463f-994b-86a3e9ec06ce) |
 | Datos anonimizados                                                                    | Evento de dominio |             |  |
 | Eliminar archivos crudos                                                              | Comando           |             |  |
 | Archivos crudos eliminados                                                            | Evento de dominio |             |  |
