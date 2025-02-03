@@ -41,12 +41,16 @@ Sub-Dominios:
 
 ![Event Storming TO-BE](https://github.com/user-attachments/assets/d6464ecc-187f-4212-8fb5-693cb3c422ec)
 
+Primera parte:
 ![Event Storming TO-BE (1)](https://github.com/user-attachments/assets/05a94535-ef89-42f3-8656-4dbeace38a28)
 
+Segunda parte:
 ![Event Storming TO-BE (2)](https://github.com/user-attachments/assets/24b109e4-3872-4774-9aa1-3fe15db6ba10)
 
+Tercera parte:
 ![Event Storming TO-BE (3)](https://github.com/user-attachments/assets/4759f0db-72e8-4522-b1cb-7a5e7cbef006)
 
+### Diferencias con el flujo As-Is:
 
 
 # Documentación de contextos acotados
