@@ -17,16 +17,6 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 | Procesamiento de Imágenes Médicas | Núcleo | Desarrollo de algoritmos de IA para el análisis de imágenes médicas (Rayos X, Resonancias, Biopsias, etc.), optimizando la detección temprana de enfermedades. |
 
 
-### 2.	Dominio: Entrenamiento de modelos y extracción de Features
-Vision Statement:
-
-Sub-Dominios:
-
-### 3.	Dominio: Adquisición y Transformación de Imágenes
-Vision Statement: STA gestiona el ciclo de vida completo de los datos médicos anonimizados, asegurando su integridad, privacidad y disponibilidad para el desarrollo de modelos de inteligencia artificial en el sector salud.
-
-Sub-Dominios:
-
 ## Entidades e Historias de usuario
 
 ### Entidades principales
