@@ -40,7 +40,7 @@ Sub-Dominios:
 
 2. Historias de Usuario
 
-     1. Anonimización de Imágenes: Como ingeniero de datos, quiero que cada imagen médica pase por un proceso de anonimizado para eliminar información personal, asegurando conformidad con regulaciones.
+     1. Anonimización de Imágenes: Como científico de datos, quiero que cada imagen médica pase por un proceso de anonimizado para eliminar información personal, asegurando conformidad con regulaciones.
      2. Consulta de Datos por Modalidad: Como desarrollador de IA, quiero filtrar imágenes médicas según modalidad (Rayos X, Tomografía, etc.), para entrenar modelos específicos.
 
 
