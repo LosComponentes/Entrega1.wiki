@@ -11,7 +11,7 @@ Sub-Dominios:
 ### 2.	Dominio: Entrenamiento de modelos y extracción de Features
 ### 3.	Dominio: Tercer dominio
 
-## Entiddades e Historias de usuario
+## Entidades e Historias de usuario
 
 ### Entidades principales
 
