@@ -2,14 +2,25 @@
 
 ## Dominios y Sub-dominios
 
-### 1.	Dominio principal: Adquisición y Transformqación de Imágenes
-Vision Statement: STA gestiona el ciclo de vida completo de los datos médicos anonimizados, asegurando su integridad, privacidad y disponibilidad para el desarrollo de modelos de inteligencia artificial en el sector salud.
+### 1.	Dominio principal: Procesamiento de imágenes médicas
+Vision Statement:
+
 Sub-Dominios:
 - SD1 (Núcleo): Descripción.
-- SD2 (Núcleo): Descripción.
+- SD2 (...): Descripción.
+- Rayos X (): 
+- Resonancias ():
+- Histopatología ():
 
 ### 2.	Dominio: Entrenamiento de modelos y extracción de Features
-### 3.	Dominio: Tercer dominio
+Vision Statement:
+
+Sub-Dominios:
+
+### 3.	Dominio: Adquisición y Transformación de Imágenes
+Vision Statement: STA gestiona el ciclo de vida completo de los datos médicos anonimizados, asegurando su integridad, privacidad y disponibilidad para el desarrollo de modelos de inteligencia artificial en el sector salud.
+
+Sub-Dominios:
 
 ## Entidades e Historias de usuario
 
