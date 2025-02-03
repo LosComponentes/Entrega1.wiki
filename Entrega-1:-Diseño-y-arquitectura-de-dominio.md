@@ -13,6 +13,23 @@ Sub-Dominios:
 
 ## Entiddades e Historias de usuario
 
+### Entidades principales
+
+### Historias de usuarios
+- Para complementar la documentación, se presentan algunas entidades clave y sus respectivas historias de usuario.
+
+1. Entidades Principales
+- Paciente (anonimizado): Representa un caso médico sin identificadores personales.
+- Centro de Salud: Institución que provee datos a STA.
+- Desarrollador de IA: Usuario que accede a los datos para entrenar modelos.
+- Imagen Médica: Archivo capturado y procesado dentro del sistema.
+- Metadata: Metadato asociado a una imagen, brindado por especialistas.
+
+2. Historias de Usuario
+1.Anonimización de Imágenes: Como ingeniero de datos, quiero que cada imagen médica pase por un proceso de anonimizado para eliminar información personal, asegurando conformidad con regulaciones.
+2.Consulta de Datos por Modalidad: Como desarrollador de IA, quiero filtrar imágenes médicas según modalidad (Rayos X, Tomografía, etc.), para entrenar modelos específicos.
+
+
 # Documentación del lenguaje ubicuo
 
 # Documentación de contextos acotados
