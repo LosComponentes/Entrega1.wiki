@@ -42,8 +42,8 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
      1. Anonimización de Imágenes: Como científico de datos, quiero que cada imagen médica pase por un proceso de anonimizado para eliminar información personal, asegurando conformidad con regulaciones.
      2. Consulta de Datos por Modalidad: Como desarrollador de IA, quiero filtrar imágenes médicas según modalidad (Rayos X, Tomografía, etc.), para entrenar modelos específicos.
      3. Servicios de STA: Como director de un centro de salud quiero poder subscribirme a los productos y servicios del STA pro para poder realizar consultas SQL, entrenar los datasets y acceder a los demás servicios de la opción estándar.
-     4. Gestión y procesamiento de imágenes médicas: Como ingeniero de datos quiero poder procesar datos de imágenes médicas para poder obtener datasets de .
-     5. Disposición de datos para clientes STA: Como ingeniero de software quiero poder disponer las imágenes medicas y los metadatos en la UI para que los clientes puedan acceder a ellas
+     4. Gestión y procesamiento de imágenes médicas: Como ingeniero de datos quiero poder procesar datos de imágenes médicas para poder obtener datasets con imagenas categorizadas. 
+     5. Disposición de datos para clientes STA: Como ingeniero de software quiero poder disponer las imágenes medicas y los metadatos en la UI para que los clientes puedan acceder a ellas.
 
 
 
@@ -133,11 +133,11 @@ Tercera parte:
 Para el flujo To-Be se buscó hacer cambios orientados a garantizar mayor seguridad, trazabilidad y eficiencia en el procesamiento de los datos médicos, en comparación con el flujo ya establecido.
 Estos cambios son: 
 1. En la creación del ambiente virtual en la nube se añade la necesidad de que la base de datos se cree en el país de origen de los datos (Una nueva regla de negocio). 
-2. En la creación del token único para pacientes, este se generaría ahora antes de subir los datos y limpiarlos para asi garantizar que el token sea vincule a un paciente con sus respectivos diagnosticos antes de eliminar los datos. Además, se destaca que el token debe ser generado sin intervención humana.
+2. La creación del token único se hace antes de eliminar los datos crudos. De esta forma, podemos vincular a un paciente con su historial médico sin saber de quien se trata, antes de guardarlo en nuestra nube. Además se destaca que el token debe ser generado sin intervención humana. 
 3. La subida de los datos a la nube se realiza después de anonimizar los datos, así se garantiza que el ambiente de TSA no tenga ningún archivo que no esté limpio o que no se elimine algun archivo crudo.
 4. Para la eliminación de archivos crudos se busca que sea completamente sin intervención humana.
 5. En las validaciones y revisiones de los archivos anonimizados se introduce un proceso de revisión automatizada mediante scripts, por lo cual validación de la ausencia información sensible es automática y no es necesario un científico de datos.
-6. En cuantos a los pipelines, se busca que su ejecución sea automatizada y que no sea ad-hoc sino reactiva, es decir que independiente del partner y de como transmite la información, los pipelines se ejecutan reactivamente. 
+6. En cuantos a los pipelines, se busca que su ejecución sea automatizada, que no sea ad-hoc sino reactiva. Es decir, que independiente del partner y de cómo transmite la información, los pipelines se ejecutan reactivamente. 
 
 # Documentación de contextos acotados
 
@@ -153,13 +153,13 @@ Estos cambios son:
 
 ## Contenido de los contextos (implements)
 
-* ContextoIngestión -> Subdominio de ingestación imágenes
+* ContextoIngestión -> Subdominio de ingestión imágenes
 
-* ContextoProcesamientoImagenes -> Subdominio de procesamiento y subdominio anonimización
+* ContextoProcesamientoImagenes -> Subdominio de procesamiento de imágenes y subdominio anonimización (limpieza)
 
-* ContextoEntrenamiento -> Subdominio entrenamiento y extracción de features
+* ContextoEntrenamientoExtraccion -> Subdominio entrenamiento de modelos y extracción de features
 
-* ContextoDispisicion -> Subdominio de disposición de imágenes y metadatos
+* ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos
 
 * ContextoAtencionCliente -> Subdominio atencion al cliente y subdominio facturación
 
@@ -178,27 +178,20 @@ Estos cambios son:
 | Origen | Destino | Tipo Integración | Descripción relación |
 | -----------| --------- | -------- | -------- |
 | ContextoIngestion | ContextoProcesamientoImagenes | Cliente-Proveedor | El procesamiento de imágenes depende de los datos adquiridos en la etapa de ingestión |
-| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoProcesamientoImagenes | ContextoEntrenamientoExtraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
 | ContextoEntrenamientoExtraccion | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos | 
 | ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
 | ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
-| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación |
+| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación y gestión al cliente |
 
 
-### Relaciones AS-IS (Estado Actual)
-
-| Origen | Destino | Tipo Integración | Descripción relación |
-| -----------| --------- | -------- | -------- |
-| ContextoIngestion | ContextoProcesamientoImagenes | Cliente-Proveedor | El procesamiento de imágenes depende de los datos adquiridos en la etapa de ingestión |
-| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
-| ContextoEntrenamientoExtraccion | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos | 
-| ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
-| ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
-| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación |
 
 
 
 ## Contextos acotados To-Be
+
+![image](https://github.com/user-attachments/assets/49cc1390-b3bd-46ef-bb38-9d3dbb0b4c5a)
+
 
 ### Relaciones TO-BE
 
