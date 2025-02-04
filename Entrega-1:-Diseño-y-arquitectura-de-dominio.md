@@ -21,12 +21,6 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 | Facturación y gestión de suscripciones | Genérico (Generic) | lkjsadfljsadl |
 
 
-
-
-
-
-*Entrega: Se refiere a la entrega del producto, 
-
 ## Entidades e Historias de usuario
 
 ### Entidades principales
