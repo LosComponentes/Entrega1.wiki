@@ -14,8 +14,14 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 
 | Subdominio | Tipo | Descripción |
 | ---- | ----- | ----- |
-| Procesamiento de Imágenes Médicas | Núcleo | Desarrollo de algoritmos de IA para el análisis de imágenes médicas (Rayos X, Resonancias, Biopsias, etc.), optimizando la detección temprana de enfermedades. |
+| Procesamiento de Imágenes Médicas | Núcleo (core) | Desarrollo de algoritmos de IA para el análisis de imágenes médicas (Rayos X, Resonancias, Biopsias, etc.), optimizando la detección temprana de enfermedades. |
+| Ingestión de imágenes y matedatos | Núcleo (core) | cdjwbcjbwe |
+| Anonimización (limpieza) | Núcleo (core)| nvwnvjnw |
+| Entrenamiento y extracción de features | Núcleo (core) | weffc |
+| Entrega* | Núcleo (core) | csvbkjvkj |
 
+
+*Entrega: Se refiere a la entrega del producto, 
 
 ## Entidades e Historias de usuario
 
