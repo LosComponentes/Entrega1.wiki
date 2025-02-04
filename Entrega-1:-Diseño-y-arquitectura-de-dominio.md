@@ -150,6 +150,9 @@ Open-Host: Un contexto expone una API que otros consumen sin necesidad de acopla
 
 ## Contextos acotados As-Is
 
+![image](https://github.com/user-attachments/assets/9c81af58-c26d-4c51-9e71-d727f8cba2cf)
+
+
 **Vision statement:** 
 
 | Nombre de la relacion | Tipo de integración |
