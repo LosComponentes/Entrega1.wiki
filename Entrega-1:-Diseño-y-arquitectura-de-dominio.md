@@ -173,7 +173,7 @@ Estos cambios son:
 | ContextoIngestion | Gestiona la adquisicipon e importacipon de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
 | ContextoProcesamientoImagenes | Realiza la transformacipon y anonimización, eliminando la información sensible (ad-hoc y semi-automatizada) |
 | ContextoEntrenamiento | Desarrolla y entrena con modelos IA la extracción de características médicas de imágenes anonimizadas |
-| ContextoDispisicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
+| ContextoDisposicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
 | ContextoAtencionCliente | Administra la gestión de suscripciones, acceso de imágenes y pagos según el nivel |
 
 ![image](https://github.com/user-attachments/assets/9c81af58-c26d-4c51-9e71-d727f8cba2cf)
@@ -210,7 +210,7 @@ Estos cambios son:
 | ContextoIngestion | Gestiona la adquisicioón e importación de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
 | ContextoProcesamientoImagenes | Realiza la transformación y anonimización, eliminando la información sensible de manera automatizada, conforme a normativas como HIPAA y GDPR |
 | ContextoEntrenamientoExtraccion | Desarrolla y entrena con modelos IA la extracción de características médicas de imágenes anonimizadas |
-| ContextoDispisicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
+| ContextoDisposicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
 | ContextoAtencionCliente | Administra la gestión de suscripciones, acceso de imágenes y pagos según el nivel |
 | ContextoSeguridadPais | Garantiza el cumplimiento de la normativa y seguridad de los datos según las regulaciones de cada país, asegurando que el almacenamiento y procesamiento se realicen dentro del territorio de cada uno |
 
