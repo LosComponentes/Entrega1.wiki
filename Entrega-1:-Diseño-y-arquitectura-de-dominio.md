@@ -61,7 +61,9 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 ## As-Is
 
 Flujo completo:
-![Event Storming](https://github.com/user-attachments/assets/51cccd02-bda9-4372-add0-a3984d2a8a40)
+
+[Event Storming](https://github.com/user-attachments/assets/ff9c4f93-0ce8-4ccb-b3a8-dcbaa90987e5)
+
 
 Primera parte:
 ![Event Storming (1)](https://github.com/user-attachments/assets/e5541b2f-fd03-40a6-90af-80248eb0b658)
@@ -120,8 +122,9 @@ Cuarta parte:
 
 ## To-Be
 
-Flujo completo
-![Event Storming TO-BE](https://github.com/user-attachments/assets/d6464ecc-187f-4212-8fb5-693cb3c422ec)
+Flujo completo: 
+
+[Event Storming TO-BE](https://github.com/user-attachments/assets/af4d4990-888e-4aef-8cfa-e2400ea45d4e)
 
 Primera parte:
 ![Event Storming TO-BE (1)](https://github.com/user-attachments/assets/05a94535-ef89-42f3-8656-4dbeace38a28)
@@ -150,8 +153,6 @@ Estos cambios son:
 * Capa Anticorrupción: Aisla el downstream de conceptos foráneos e irrelevantes para su dominio (contiene sub-dominio de núcleo).
 * Open-Host: Un contexto expone una API que otros consumen sin necesidad de acoplamiento fuerte.
 
-
-
 ## Contextos acotados As-Is
 
 ## Contenido de los contextos (implements)
@@ -168,11 +169,11 @@ Estos cambios son:
 
 | Contexto Acotado| Descripción (Vision Statement) |
 | ---- | ----- |
-| ContextoIngestion | cwewe| 
-| ContextoProcesamientoImagenes | cwewe|
-| ContextoEntrenamiento | dvwe |
-| ContextoDispisicion | vebwvbwe |
-| ContextoAtencionCliente | webbwe |
+| ContextoIngestion | Gestiona la adquisicipon e importacipon de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
+| ContextoProcesamientoImagenes | Realiza la transformacipon y anonimización, eliminando la información sensible (ad-hoc y semi-automatizada) |
+| ContextoEntrenamiento | Desarrolla y entrana con modelos IA la estraccipon de características médicas de imágenes anonimizadas |
+| ContextoDispisicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
+| ContextoAtencionCliente | Administra la gestión de suscripciones, acceso de imágenes y pagos según el nivel |
 
 ![image](https://github.com/user-attachments/assets/9c81af58-c26d-4c51-9e71-d727f8cba2cf)
 
@@ -186,8 +187,6 @@ Estos cambios son:
 | ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
 | ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
 | ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación y gestión al cliente |
-
-
 
 
 
@@ -205,6 +204,14 @@ Estos cambios son:
 
 * ContextoAtencionCliente -> Subdominio atencion al cliente, subdominio facturación
 
+| Contexto Acotado| Descripción (Vision Statement) |
+| ---- | ----- |
+| ContextoIngestion | Gestiona la adquisicipon e importacipon de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
+| ContextoProcesamientoImagenes | Realiza la transformacipon y anonimización, eliminando la información sensible de manera automatizada, conforme a normativas como HIPAA y GDPR |
+| ContextoEntrenamiento | Desarrolla y entrana con modelos IA la estraccipon de características médicas de imágenes anonimizadas |
+| ContextoDispisicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
+| ContextoAtencionCliente | Administra la gestión de suscripciones, acceso de imágenes y pagos según el nivel |
+| ContextoSeguridadPais | Garantiza el cumplimiento de la normativa y seguridad de los datos según las regulaciones de cada país, asegurando que el almacenamiento y procesamiento se realicen dnetro de cada uno |
 
 ![image](https://github.com/user-attachments/assets/49cc1390-b3bd-46ef-bb38-9d3dbb0b4c5a)
 
@@ -213,9 +220,10 @@ Estos cambios son:
 
 | Origen | Destino | Tipo Integración | Descripción relación |
 | -----------| --------- | -------- | -------- |
-| ContextoIngestion | ContextoProcesamientoImagenes | Cliente-Proveedor | El procesamiento de imágenes depende de los datos adquiridos en la etapa de ingestión |
-| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
-| ContextoEntrenamientoExtraccion | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos | 
-| ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
-| ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
-| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación |
+| ContextoIngestion | ContextoSeguridadPais | Open-Host | Se implementa una API estándar para que el procesamiento consuma datos sin acoplamiento fuerte, donde se garantiza la normativa de cada país en la ingesta de los datos |
+| ContextoSeguridadPais | ContextoProcesamientoImagenes | Open-Host | Se implementa una API estándar para que el procesamiento consuma datos sin acoplamiento fuerte, donde se garantiza la normativa de cada país en el procesamiento de los datos |
+| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Open-Host | Implementa API para garantizar que el entrenamiento pueda acceder a imágenes anonimizadas sin generar dependencias directas |
+| ContextoEntrenamientoExtraccion | ContextoDisposicion | Open-Host | Genera un API para que permite el acceso a imágenes anonimizadas y estructuradas sin acoplarse directamente a niveles específicos | 
+| ContextoProcesamientoImagenes | ContextoDisposicion | Open-Host | Expone imágenes procesadas y anonimizadas mediante una API, permitiendo su acceso sin acoplamiento directo para la disposición y entrega de los datos |
+| ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Open-Host,  Capa de anticorrupción | Dispone la información de los datos por medio de modelos entrenados para su uso en la gestión de clientes, filtrando y adaptando la información a través de una capa de anticorrupción y un API | 
+| ContextoDisposicion | ContextoAtencionCliente | Open-Host, Capa de anticorrupción | Permite el acceso y disposicipon de imágenes anonimizadas por medio de un API según el plan de suscripción del usuario, utilizando una capa de anticorrupción |
