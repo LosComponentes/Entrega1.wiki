@@ -12,13 +12,13 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 
 | Subdominio | Tipo | Vision Statement |
 | ---- | ----- | ----- |
-| Procesamiento de Imágenes Médicas | Núcleo (core) | REV |
-| Ingestión de imágenes y metadatos | Núcleo (core) | Ingestión o adquisición de imágenes y metadatos  |
-| Anonimización (limpieza) | Núcleo (core)| nvwnvjnw |
-| Entrenamiento y extracción de features | Núcleo (core) | weffc |
-| Disposición de Imágenes y metadatos | Núcleo (core) | csvbkjvkj |
-| Atención al cliente o gestión de ususarios| Soporte (Supporting) | lsdcknsdan |
-| Facturación y gestión de suscripciones | Genérico (Generic) | lkjsadfljsadl |
+| Procesamiento de Imágenes Médicas | Núcleo (core) | Ejecuta pipelines para extraer información relevante en función del tipo de examen, parte del cuerpo y patologías específicas. |
+| Ingestión de imágenes y metadatos | Núcleo (core) | Permite la importación de imágenes médicas y metadatos desde diversas fuentes (Google Drive, Dropbox, data centers on-premise de centros de salud). Garantiza que los datos sean transferidos de manera eficiente y almacenados en la nube privada de STA. |
+| Anonimización (limpieza) | Núcleo (core)| Aplica técnicas de anonimización sobre imágenes DICOM y metadatos, eliminando información sensible para cumplir con normativas como HIPAA y GDPR. |
+| Entrenamiento y extracción de features | Núcleo (core) | Utiliza modelos de Machine Learning y Deep Learning para extraer características estructuradas de imágenes médicas anonimizadas. |
+| Disposición de Imágenes y metadatos | Núcleo (core) | Permite la consulta y descarga de imágenes y metadatos anonimizados mediante una interfaz de búsqueda avanzada con filtros por modalidad, etiquetas DICOM y proveedores. Los datos procesados pueden ser exportados en JSON o DICOM según la necesidad del usuario. |
+| Atención al cliente o gestión de ususarios| Soporte (Supporting) | Facilita la administración de cuentas para desarrolladores, laboratorios y empresas de IA. Proporciona planes de acceso (Standard, Pro, Enterprise). |
+| Facturación y gestión de suscripciones | Genérico (Generic) | Administra los planes de suscripción y pagos según el nivel de acceso solicitado. |
 
 
 ## Entidades e Historias de usuario
@@ -140,6 +140,13 @@ Estos cambios son:
 6. En cuantos a los pipelines, se busca que su ejecución sea automatizada y que no sea ad-hoc sino reactiva, es decir que independiente del partner y de como transmite la información, los pipelines se ejecutan reactivamente. 
 
 # Documentación de contextos acotados
+
+## Los contextos se relacionan a través de diferentes tipos de integración, los cuales pueden ser:
+
+Conformista: Un contexto depende completamente de otro y adopta su modelo sin cambios.
+Shared Kernel (núcleo compartido): Dos contextos comparten un subconjunto común de datos o lógica de negocio.
+Capa Anticorrupción: Aisla el downstream de conceptos foráneos e irrelevantes para su dominio (contiene sub-dominio de núcleo).
+Open-Host: Un contexto expone una API que otros consumen sin necesidad de acoplamiento fuerte.
 
 ## Contextos acotados As-Is
 
