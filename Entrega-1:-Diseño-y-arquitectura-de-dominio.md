@@ -62,7 +62,7 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 
 Flujo completo:
 
-[Event Storming](https://github.com/user-attachments/assets/ff9c4f93-0ce8-4ccb-b3a8-dcbaa90987e5)
+[Event Storming AS-IS](https://github.com/user-attachments/assets/4d868660-5233-45a7-896c-e541c546b188)
 
 
 Primera parte:
@@ -124,7 +124,8 @@ Cuarta parte:
 
 Flujo completo: 
 
-[Event Storming TO-BE](https://github.com/user-attachments/assets/af4d4990-888e-4aef-8cfa-e2400ea45d4e)
+[Event Storming TO-BE](https://github.com/user-attachments/assets/000ed7df-6ea7-495a-a20d-840abd058792)
+
 
 Primera parte:
 ![Event Storming TO-BE (1)](https://github.com/user-attachments/assets/05a94535-ef89-42f3-8656-4dbeace38a28)
