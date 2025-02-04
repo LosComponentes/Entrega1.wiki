@@ -15,7 +15,7 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 | Procesamiento de Imágenes Médicas | Núcleo (core) | Ejecuta pipelines para extraer información relevante en función del tipo de examen, parte del cuerpo y patologías específicas. |
 | Ingestión de imágenes y metadatos | Núcleo (core) | Permite la importación de imágenes médicas y metadatos desde diversas fuentes (Google Drive, Dropbox, data centers on-premise de centros de salud). Garantiza que los datos sean transferidos de manera eficiente y almacenados en la nube privada de STA. |
 | Anonimización (limpieza) | Núcleo (core)| Aplica técnicas de anonimización sobre imágenes DICOM y metadatos, eliminando información sensible para cumplir con normativas como HIPAA y GDPR. |
-| Entrenamiento y extracción de features | Núcleo (core) | Utiliza modelos de Machine Learning y Deep Learning para extraer características estructuradas de imágenes médicas anonimizadas. |
+| Entrenamiento y extracción de features | Núcleo (core) | Utiliza modelos de IA para extraer características estructuradas de imágenes médicas anonimizadas. |
 | Disposición de Imágenes y metadatos | Núcleo (core) | Permite la consulta y descarga de imágenes y metadatos anonimizados mediante una interfaz de búsqueda avanzada con filtros por modalidad, etiquetas DICOM y proveedores. Los datos procesados pueden ser exportados en JSON o DICOM según la necesidad del usuario. |
 | Atención al cliente o gestión de ususarios| Soporte (Supporting) | Facilita la administración de cuentas para desarrolladores, laboratorios y empresas de IA. Proporciona planes de acceso (Standard, Pro, Enterprise). |
 | Facturación y gestión de suscripciones | Genérico (Generic) | Administra los planes de suscripción y pagos según el nivel de acceso solicitado. |
@@ -143,28 +143,70 @@ Estos cambios son:
 
 ## Los contextos se relacionan a través de diferentes tipos de integración, los cuales pueden ser:
 
-Conformista: Un contexto depende completamente de otro y adopta su modelo sin cambios.
-Shared Kernel (núcleo compartido): Dos contextos comparten un subconjunto común de datos o lógica de negocio.
-Capa Anticorrupción: Aisla el downstream de conceptos foráneos e irrelevantes para su dominio (contiene sub-dominio de núcleo).
-Open-Host: Un contexto expone una API que otros consumen sin necesidad de acoplamiento fuerte.
+* Shared Kernel (núcleo compartido): Dos contextos comparten un subconjunto común de datos o lógica de negocio.
+* Capa Anticorrupción: Aisla el downstream de conceptos foráneos e irrelevantes para su dominio (contiene sub-dominio de núcleo).
+* Open-Host: Un contexto expone una API que otros consumen sin necesidad de acoplamiento fuerte.
+
+
 
 ## Contextos acotados As-Is
 
+## Contenido de los contextos (implements)
+
+* ContextoIngestión -> Subdominio de ingestación imágenes
+
+* ContextoProcesamientoImagenes -> Subdominio de procesamiento y subdominio anonimización
+
+* ContextoEntrenamiento -> Subdominio entrenamiento y extracción de features
+
+* ContextoDispisicion -> Subdominio de disposición de imágenes y metadatos
+
+* ContextoAtencionCliente -> Subdominio atencion al cliente y subdominio facturación
+
+| Contexto Acotado| Descripción (Vision Statement) |
+| ---- | ----- |
+| ContextoIngestion | cwewe| 
+| ContextoProcesamientoImagenes | cwewe|
+| ContextoEntrenamiento | dvwe |
+| ContextoDispisicion | vebwvbwe |
+| ContextoAtencionCliente | webbwe |
+
 ![image](https://github.com/user-attachments/assets/9c81af58-c26d-4c51-9e71-d727f8cba2cf)
 
+### Relaciones AS-IS (Estado Actual)
 
-**Vision statement:** 
+| Origen | Destino | Tipo Integración | Descripción relación |
+| -----------| --------- | -------- | -------- |
+| ContextoIngestion | ContextoProcesamientoImagenes | Cliente-Proveedor | El procesamiento de imágenes depende de los datos adquiridos en la etapa de ingestión |
+| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoEntrenamientoExtraccion | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos | 
+| ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
+| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación |
 
-| Nombre de la relacion | Tipo de integración |
-| --------------------- | ------------------- |
-| Upstream-Downstream | Coordinación |
+
+### Relaciones AS-IS (Estado Actual)
+
+| Origen | Destino | Tipo Integración | Descripción relación |
+| -----------| --------- | -------- | -------- |
+| ContextoIngestion | ContextoProcesamientoImagenes | Cliente-Proveedor | El procesamiento de imágenes depende de los datos adquiridos en la etapa de ingestión |
+| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoEntrenamientoExtraccion | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos | 
+| ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
+| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación |
 
 
 
 ## Contextos acotados To-Be
 
-**Vision statement:** 
+### Relaciones TO-BE
 
-| Nombre de la relacion | Tipo de integración |
-| --------------------- | ------------------- |
-| Upstream-Downstream | Coordinación |
+| Origen | Destino | Tipo Integración | Descripción relación |
+| -----------| --------- | -------- | -------- |
+| ContextoIngestion | ContextoProcesamientoImagenes | Cliente-Proveedor | El procesamiento de imágenes depende de los datos adquiridos en la etapa de ingestión |
+| ContextoProcesamientoImagenes | ContextoEntrenamientoExraccion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoEntrenamientoExtraccion | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos | 
+| ContextoProcesamientoImagenes | ContextoDisposicion | Shared-Kernel | Ambos contextos comparten un subconjunto de datos de imágenes y metadatos |
+| ContextoEntrenamientoExtraccion | ContextoAtencionCliente | Capa de anticorrupción | Filtra y adapta datos de modelos de IA antes de integrarlos en la gestión de usuarios y facturación, evitando contaminación de dominios y garantizando seguridad | 
+| ContextoDisposicion | ContextoAtencionCliente | Capa de anticorrupción | Traduce los datos de acceso y uso de imágenes en información compatible con el sistema de facturación |
