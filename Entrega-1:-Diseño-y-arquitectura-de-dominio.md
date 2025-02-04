@@ -3,7 +3,7 @@
 ## Dominios y Sub-dominios
 
 ### 1.	Dominio principal: Adquisición, procesamiento y presentación de imágenes médicas y metadatos para diagnóstico asistido por IA.
-(AdquisicionTransformacionImagenes)
+(AdquisicionTransformacionEntrenamientoImagenes)
 
 **Vision Statement:** Adquisición, procesamiento, transformación y disposición de imágenes médicas y metadatos listos para ser usadas en modelos de aprendizaje y extracción de features. 
 
@@ -12,14 +12,14 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 
 | Subdominio | Tipo | Vision Statement |
 | ---- | ----- | ----- |
-| Procesamiento de Imágenes Médicas | Núcleo (core) | Ejecuta pipelines para extraer información relevante en función del tipo de examen, parte del cuerpo y patologías específicas. |
-| Ingestión de imágenes y metadatos | Núcleo (core) | Permite la importación de imágenes médicas y metadatos desde diversas fuentes (Google Drive, Dropbox, data centers on-premise de centros de salud). Garantiza que los datos sean transferidos de manera eficiente y almacenados en la nube privada de STA. |
-| Anonimización (limpieza) | Núcleo (core)| Aplica técnicas de anonimización sobre imágenes DICOM y metadatos, eliminando información sensible para cumplir con normativas como HIPAA y GDPR. |
-| Entrenamiento y extracción de features | Núcleo (core) | Utiliza modelos de IA para extraer características estructuradas de imágenes médicas anonimizadas. |
-| Disposición de Imágenes y metadatos | Núcleo (core) | Permite la consulta y descarga de imágenes y metadatos anonimizados mediante una interfaz de búsqueda avanzada con filtros por modalidad, etiquetas DICOM y proveedores. Los datos procesados pueden ser exportados en JSON o DICOM según la necesidad del usuario. |
-| Atención al cliente o gestión de ususarios| Soporte (Supporting) | Facilita la administración de cuentas para desarrolladores, laboratorios y empresas de IA. Proporciona planes de acceso (Standard, Pro, Enterprise). |
-| Facturación y gestión de suscripciones | Genérico (Generic) | Administra los planes de suscripción y pagos según el nivel de acceso solicitado. |
-| Seguridad por país (To-Be) | Núcleo (core) | Valida y verifica la normatividad del país de donde provienen los datos. Es aquí donde se asegura de la anonimización de los datos según las reglas de cada país, así como sus especificaciones en cuanto a dónde y cómo guardar la información. |
+| Procesamiento de Imágenes Médicas (ProcesamientoImagenes) | Núcleo (core) | Ejecuta pipelines para extraer información relevante en función del tipo de examen, parte del cuerpo y patologías específicas. |
+| Ingestión de imágenes y metadatos (IngestionImagenesMetadatos) | Núcleo (core) | Permite la importación de imágenes médicas y metadatos desde diversas fuentes (Google Drive, Dropbox, data centers on-premise de centros de salud). Garantiza que los datos sean transferidos de manera eficiente y almacenados en la nube privada de STA. |
+| Anonimización y limpieza (AnonimizacionLimpieza) | Núcleo (core)| Aplica técnicas de anonimización sobre imágenes DICOM y metadatos, eliminando información sensible para cumplir con normativas como HIPAA y GDPR. |
+| Entrenamiento y extracción de features (EntrenamientoExtraccionFeatures) | Núcleo (core) | Utiliza modelos de IA para extraer características estructuradas de imágenes médicas anonimizadas. |
+| Disposición de Imágenes y metadatos (DisposicionImagenesMetadatos) | Núcleo (core) | Permite la consulta y descarga de imágenes y metadatos anonimizados mediante una interfaz de búsqueda avanzada con filtros por modalidad, etiquetas DICOM y proveedores. Los datos procesados pueden ser exportados en JSON o DICOM según la necesidad del usuario. |
+| Atención al cliente (AtencionCliente) | Soporte (Supporting) | Facilita la administración de cuentas para desarrolladores, laboratorios y empresas de IA. Proporciona planes de acceso (Standard, Pro, Enterprise). |
+| Facturación y gestión de suscripciones (Facturacion) | Genérico (Generic) | Administra los planes de suscripción y pagos según el nivel de acceso solicitado. |
+| Seguridad por país (SeguridadPorPais) (To-Be) | Núcleo (core) | Valida y verifica la normatividad del país de donde provienen los datos. Es aquí donde se asegura de la anonimización de los datos según las reglas de cada país, así como sus especificaciones en cuanto a dónde y cómo guardar la información. |
 
 
 ## Entidades e Historias de usuario
@@ -158,21 +158,21 @@ Estos cambios son:
 
 ## Contenido de los contextos (implements)
 
-* ContextoIngestión -> Subdominio de ingestión imágenes
+* ContextoIngestión -> Subdominio de ingestión imágenes (IngestionImagenesMetadatos) 
 
-* ContextoProcesamientoImagenes -> Subdominio de procesamiento de imágenes y subdominio anonimización (limpieza)
+* ContextoProcesamientoImagenes -> Subdominio de procesamiento de imágenes y subdominio anonimización y limpieza (ProcesamientoImagenes, AnonimizacionLimpieza)
 
-* ContextoEntrenamientoExtraccion -> Subdominio entrenamiento de modelos y extracción de features
+* ContextoEntrenamientoExtraccion -> Subdominio entrenamiento de modelos y extracción de features (EntrenamientoExtraccionFeatures)
 
-* ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos
+* ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos (DisposicionImagenesMetadatos)
 
-* ContextoAtencionCliente -> Subdominio atencion al cliente, subdominio facturación
+* ContextoAtencionCliente -> Subdominio atencion al cliente y subdominio facturación (Facturacion, AtencionCliente)
 
 | Contexto Acotado| Descripción (Vision Statement) |
 | ---- | ----- |
 | ContextoIngestion | Gestiona la adquisicipon e importacipon de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
 | ContextoProcesamientoImagenes | Realiza la transformacipon y anonimización, eliminando la información sensible (ad-hoc y semi-automatizada) |
-| ContextoEntrenamiento | Desarrolla y entrana con modelos IA la estraccipon de características médicas de imágenes anonimizadas |
+| ContextoEntrenamiento | Desarrolla y entrena con modelos IA la extracción de características médicas de imágenes anonimizadas |
 | ContextoDispisicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
 | ContextoAtencionCliente | Administra la gestión de suscripciones, acceso de imágenes y pagos según el nivel |
 
@@ -193,26 +193,26 @@ Estos cambios son:
 
 ## Contextos acotados To-Be
 
-* ContextoIngestión -> Subdominio de ingestión imágenes
+* ContextoIngestión -> Subdominio de ingestión imágenes (IngestionImagenesMetadatos)
 
-* ContextoProcesamientoImagenes -> Subdominio de procesamiento de imágenes 
+* ContextoProcesamientoImagenes -> Subdominio de procesamiento de imágenes (ProcesamientoImagenes)
 
-* ContextoSeguridadPais -> Subdominio de Anonimización y Limpieza, Subdominio de Seguridad por país
+* ContextoSeguridadPais -> Subdominio de Anonimización y Limpieza, Subdominio de Seguridad por país (AnonimizacionLimpieza, SeguridadPorPais)
 
-* ContextoEntrenamientoExtraccion -> Subdominio entrenamiento de modelos y extracción de features
+* ContextoEntrenamientoExtraccion -> Subdominio entrenamiento de modelos y extracción de features (EntrenamientoExtraccionFeatures)
 
-* ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos
+* ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos (DisposicionImagenesMetadatos)
 
-* ContextoAtencionCliente -> Subdominio atencion al cliente, subdominio facturación
+* ContextoAtencionCliente -> Subdominio atencion al cliente, subdominio facturación (Facturacion, AtencionCliente)
 
 | Contexto Acotado| Descripción (Vision Statement) |
 | ---- | ----- |
-| ContextoIngestion | Gestiona la adquisicipon e importacipon de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
-| ContextoProcesamientoImagenes | Realiza la transformacipon y anonimización, eliminando la información sensible de manera automatizada, conforme a normativas como HIPAA y GDPR |
-| ContextoEntrenamiento | Desarrolla y entrana con modelos IA la estraccipon de características médicas de imágenes anonimizadas |
+| ContextoIngestion | Gestiona la adquisicioón e importación de imágenes médicas y sus metadatos de las diversas fuentes (Google Drive, Dropbox, data centers de centros de salud) | 
+| ContextoProcesamientoImagenes | Realiza la transformación y anonimización, eliminando la información sensible de manera automatizada, conforme a normativas como HIPAA y GDPR |
+| ContextoEntrenamientoExtraccion | Desarrolla y entrena con modelos IA la extracción de características médicas de imágenes anonimizadas |
 | ContextoDispisicion | Presenta la consulta y entrega de imágenes médicas y sus metadatos a través de plataforma (UI) |
 | ContextoAtencionCliente | Administra la gestión de suscripciones, acceso de imágenes y pagos según el nivel |
-| ContextoSeguridadPais | Garantiza el cumplimiento de la normativa y seguridad de los datos según las regulaciones de cada país, asegurando que el almacenamiento y procesamiento se realicen dnetro de cada uno |
+| ContextoSeguridadPais | Garantiza el cumplimiento de la normativa y seguridad de los datos según las regulaciones de cada país, asegurando que el almacenamiento y procesamiento se realicen dentro del territorio de cada uno |
 
 ![image](https://github.com/user-attachments/assets/49cc1390-b3bd-46ef-bb38-9d3dbb0b4c5a)
 
