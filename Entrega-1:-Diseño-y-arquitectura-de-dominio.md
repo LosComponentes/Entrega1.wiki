@@ -18,7 +18,11 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 | Ingestión de imágenes y matedatos | Núcleo (core) | cdjwbcjbwe |
 | Anonimización (limpieza) | Núcleo (core)| nvwnvjnw |
 | Entrenamiento y extracción de features | Núcleo (core) | weffc |
-| Entrega* | Núcleo (core) | csvbkjvkj |
+| Disposición de Imágenes y metadatos | Núcleo (core) | csvbkjvkj |
+| Atención al cliente o gestión de ususarios| Soporte (Supporting) | lsdcknsdan |
+
+
+
 
 
 *Entrega: Se refiere a la entrega del producto, 
