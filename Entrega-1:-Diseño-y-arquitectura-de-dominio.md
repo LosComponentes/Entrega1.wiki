@@ -2,24 +2,24 @@
 
 ## Dominios y Sub-dominios
 
-### 1.	Dominio principal: Adquisición, procesamiento y presentación de información médica para diagnóstico asistido por IA.
+### 1.	Dominio principal: Adquisición, procesamiento y presentación de imágenes médicas y metadatos para diagnóstico asistido por IA.
 (AdquisicionTransformacionImagenes)
 
-**Vision Statement:** Facilitar el diagnóstico y tratamiento de enfermedades mediante la adquisición, estandarización y análisis de datos médicos, mejorando la eficiencia y precisión en la toma de decisiones clínicas.
-
-- Este dominio engloba la recopilación de datos médicos, su procesamiento mediante técnicas de IA y la entrega de resultados estructurados para su interpretación por profesionales de la salud.
+**Vision Statement:** Adquisición, procesamiento, transformación y disposición de imágenes médicas y metadatos listos para ser usadas en modelos de aprendizaje y extracción de features. 
 
 ### 2. Sub-Dominios:
 A continuación, se presentan los subdominios categorizados en Núcleo (Core), Soporte (Supporting) y Genérico (Generic) con su descripción:
 
-| Subdominio | Tipo | Descripción |
+| Subdominio | Tipo | Vision Statement |
 | ---- | ----- | ----- |
-| Procesamiento de Imágenes Médicas | Núcleo (core) | Desarrollo de algoritmos de IA para el análisis de imágenes médicas (Rayos X, Resonancias, Biopsias, etc.), optimizando la detección temprana de enfermedades. |
-| Ingestión de imágenes y matedatos | Núcleo (core) | cdjwbcjbwe |
+| Procesamiento de Imágenes Médicas | Núcleo (core) | REV |
+| Ingestión de imágenes y metadatos | Núcleo (core) | Ingestión o adquisición de imágenes y metadatos  |
 | Anonimización (limpieza) | Núcleo (core)| nvwnvjnw |
 | Entrenamiento y extracción de features | Núcleo (core) | weffc |
 | Disposición de Imágenes y metadatos | Núcleo (core) | csvbkjvkj |
 | Atención al cliente o gestión de ususarios| Soporte (Supporting) | lsdcknsdan |
+| Facturación y gestión de suscripciones | Genérico (Generic) | lkjsadfljsadl |
+
 
 
 
