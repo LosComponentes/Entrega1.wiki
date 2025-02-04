@@ -37,13 +37,15 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 - Desarrollador de IA: Usuario que accede a los datos para entrenar modelos.
 - Imagen Médica: Archivo capturado y procesado dentro del sistema.
 - Metadata: Metadato asociado a una imagen, brindado por especialistas.
+- Cientifico de datos: Científico encargado del manejo y manipulación de datos.
+- Ingeniero de software: Ingeniero encargado del desarrollo de la UI.
 
 2. Historias de Usuario
 
      1. Anonimización de Imágenes: Como científico de datos, quiero que cada imagen médica pase por un proceso de anonimizado para eliminar información personal, asegurando conformidad con regulaciones.
      2. Consulta de Datos por Modalidad: Como desarrollador de IA, quiero filtrar imágenes médicas según modalidad (Rayos X, Tomografía, etc.), para entrenar modelos específicos.
      3. Servicios de STA: Como director de un centro de salud quiero poder subscribirme a los productos y servicios del STA pro para poder realizar consultas SQL, entrenar los datasets y acceder a los demás servicios de la opción estándar.
-     4. Gestión y procesamiento de imágenes médicas: Como ingeniero de datos quiero poder procesar datos de imágenes médicas para poder obtener datasets con imagenas categorizadas. 
+     4. Gestión y procesamiento de imágenes médicas: Como científico de datos quiero poder procesar datos de imágenes médicas para poder obtener datasets con imagenas categorizadas. 
      5. Disposición de datos para clientes STA: Como ingeniero de software quiero poder disponer las imágenes medicas y los metadatos en la UI para que los clientes puedan acceder a ellas.
 
 
