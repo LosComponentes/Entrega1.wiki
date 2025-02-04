@@ -19,6 +19,7 @@ A continuación, se presentan los subdominios categorizados en Núcleo (Core), S
 | Disposición de Imágenes y metadatos | Núcleo (core) | Permite la consulta y descarga de imágenes y metadatos anonimizados mediante una interfaz de búsqueda avanzada con filtros por modalidad, etiquetas DICOM y proveedores. Los datos procesados pueden ser exportados en JSON o DICOM según la necesidad del usuario. |
 | Atención al cliente o gestión de ususarios| Soporte (Supporting) | Facilita la administración de cuentas para desarrolladores, laboratorios y empresas de IA. Proporciona planes de acceso (Standard, Pro, Enterprise). |
 | Facturación y gestión de suscripciones | Genérico (Generic) | Administra los planes de suscripción y pagos según el nivel de acceso solicitado. |
+| Seguridad por país (To-Be) | Núcleo (core) | Valida y verifica la normatividad del país de donde provienen los datos. Es aquí donde se asegura de la anonimización de los datos según las reglas de cada país, así como sus especificaciones en cuanto a dónde y cómo guardar la información. |
 
 
 ## Entidades e Historias de usuario
@@ -161,7 +162,7 @@ Estos cambios son:
 
 * ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos
 
-* ContextoAtencionCliente -> Subdominio atencion al cliente y subdominio facturación
+* ContextoAtencionCliente -> Subdominio atencion al cliente, subdominio facturación
 
 | Contexto Acotado| Descripción (Vision Statement) |
 | ---- | ----- |
@@ -189,6 +190,19 @@ Estos cambios son:
 
 
 ## Contextos acotados To-Be
+
+* ContextoIngestión -> Subdominio de ingestión imágenes
+
+* ContextoProcesamientoImagenes -> Subdominio de procesamiento de imágenes 
+
+* ContextoSeguridadPais -> Subdominio de Anonimización y Limpieza, Subdominio de Seguridad por país
+
+* ContextoEntrenamientoExtraccion -> Subdominio entrenamiento de modelos y extracción de features
+
+* ContextoDisposicion -> Subdominio de disposición de imágenes y metadatos
+
+* ContextoAtencionCliente -> Subdominio atencion al cliente, subdominio facturación
+
 
 ![image](https://github.com/user-attachments/assets/49cc1390-b3bd-46ef-bb38-9d3dbb0b4c5a)
 
